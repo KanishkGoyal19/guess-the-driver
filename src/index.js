@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import driverRoutes from "./routes/driverRoutes.js";
 import f1Routes from "./routes/f1Routes.js";
 import pool from "./config/db.js";
+import errorHandling from "./middleware/errorHandler.js";
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.get("/health", (req, res) => {
     res.json({ status: "ok" });
 });
 
+app.use(errorHandling);
 
 try {
     await pool.query("SELECT 1");

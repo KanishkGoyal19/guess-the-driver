@@ -1,9 +1,13 @@
 const errorHandling = (err, req, res, next) => {
-    console.log(err.stack);
-    res.status(500).json({
+    console.error(err.stack || err);
+
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    return res.status(500).json({
         status: 500,
-        message:  "Internal Server Error",
-        error: err.message
+        message: "Internal Server Error"
     });
 };
 
