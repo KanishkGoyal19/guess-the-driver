@@ -1,7 +1,12 @@
 const JOLPICA_BASE_URL = "https://api.jolpi.ca/ergast/f1";
+const JOLPICA_USER_AGENT = "guess-the-driver/0.1.0";
 
 async function fetchJolpica(path) {
-  const response = await fetch(`${JOLPICA_BASE_URL}/${path}`);
+  const response = await fetch(`${JOLPICA_BASE_URL}/${path}`, {
+    headers: {
+      "User-Agent": JOLPICA_USER_AGENT,
+    },
+  });
 
   if (!response.ok) {
     throw new Error(`Jolpica request failed with status ${response.status}`);
